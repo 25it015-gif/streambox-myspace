@@ -466,8 +466,8 @@ export default function App() {
         <div className="brand">🎬 VibeX</div>
         <div className="navr">
           <div className="links">
-            <span>Home</span><span>Movies</span><span>Web Series</span><span>Explore</span>
-            <span className="on">My Space</span>
+            <span>Home</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html")}>Movies</span><span>Web Series</span><span>Explore</span>
+            <span className="on">My Space</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/login.html")}>Login</span>
           </div>
           <div className="navbtns">
             <button className="nbtn" onClick={() => setShowSettings(true)}>⚙️ Settings</button>

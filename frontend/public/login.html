@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeX - Authentication</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #100b18, #171b38);
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+nav {
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #15141e;
+    border-bottom: 1px solid #302638;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #f43f83;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+/* Main */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.auth-box {
+    width: 390px;
+    max-width: 100%;
+    padding: 35px;
+    background: #1d1b2a;
+    border: 1px solid #393047;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px #0008;
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 29px;
+}
+
+.highlight {
+    color: #f43f83;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #40394f;
+    background: #292638;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border-color: #f43f83;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 20px;
+    color: #bbb;
+}
+
+.options a, .switch a {
+    color: #f43f83;
+    text-decoration: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, #f43f83, #b832db);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 22px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    color: #ff75a8;
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* Mobile */
+@media(max-width: 500px) {
+    nav {
+        padding: 0 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .auth-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎬 VibeX</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="#">Explore</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div class="auth-box" id="loginBox">
+
+        <h1>Welcome <span class="highlight">Back!</span></h1>
+        <p class="subtitle">Login to enjoy unlimited entertainment.</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                placeholder="Enter your password" required minlength="8">
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+                <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+            </div>
+
+            <button class="btn" type="submit">Login</button>
+
+        </form>
+
+        <p class="switch">
+            Don't have an account?
+            <a href="#" onclick="showRegister()">Register Now</a>
+        </p>
+
+        <p class="message" id="loginMessage"></p>
+
+    </div>
+
+
+    <!-- REGISTER -->
+    <div class="auth-box hidden" id="registerBox">
+
+        <h1>Create <span class="highlight">Account</span></h1>
+        <p class="subtitle">Join VibeX and start exploring.</p>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name"
+                placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="registerEmail"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword"
+                placeholder="Minimum 8 characters" required minlength="8">
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                placeholder="Confirm your password" required>
+            </div>
+
+            <button class="btn" type="submit">Create Account</button>
+
+        </form>
+
+        <p class="switch">
+            Already have an account?
+            <a href="#" onclick="showLogin()">Login</a>
+        </p>
+
+        <p class="message" id="registerMessage"></p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VibeX | Unlimited Entertainment
+</footer>
+
+<script>
+
+// Switch to Register
+function showRegister() {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+}
+
+// Switch to Login
+function showLogin() {
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+// Registration UI Demo
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("registerEmail").value;
+    let password = document.getElementById("registerPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        document.getElementById("registerMessage").textContent =
+        "Passwords do not match!";
+        return;
+    }
+
+    document.getElementById("registerMessage").textContent =
+    "Registration form validated! Connect a backend to create your account.";
+
+});
+
+// Login UI Demo
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("loginMessage").textContent =
+    "Login form validated! Connect a backend to authenticate your account.";
+});
+
+// Forgot Password
+function forgotPassword() {
+    alert("Please contact support for password recovery.");
+}
+
+</script>
+
+</body>
+</html>

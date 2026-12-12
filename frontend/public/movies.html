@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeX | Movies & Web Series</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0d0b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    background: #ff347b;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #dc1e64;
+}
+
+/* HEADER */
+
+header {
+    background: #17141f;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #30263c;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff347b;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    padding: 8px 2px;
+    color: #ddd;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav button:hover,
+nav button.active {
+    color: #ff347b;
+    border-bottom-color: #ff347b;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 330px;
+    padding: 40px 6%;
+    background: linear-gradient(110deg, #29132f, #111c3a);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 45px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.hero-text h1 span {
+    color: #ff347b;
+}
+
+.hero-text p {
+    color: #d0cbd8;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.hero-text button {
+    margin-top: 12px;
+    border-radius: 25px;
+    padding: 13px 24px;
+}
+
+.hero-posters {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.hero-posters img {
+    width: 105px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px #0009;
+    transition: 0.3s;
+    background: #302b39;
+}
+
+.hero-posters img:nth-child(even) {
+    transform: translateY(-18px);
+}
+
+.hero-posters img:hover {
+    transform: translateY(-10px) scale(1.06);
+}
+
+.hero-placeholder {
+    font-size: 55px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    padding: 35px 6%;
+    min-height: 350px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.section-title span {
+    color: #ff347b;
+}
+
+/* FILTERS */
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #393442;
+    background: #201d29;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #ff347b;
+}
+
+select option {
+    background: #201d29;
+}
+
+/* MOVIE GRID */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background: #1b1823;
+    border: 1px solid #302b39;
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px #0009;
+}
+
+.poster-wrap {
+    position: relative;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+    background: #302b39;
+}
+
+.type-badge {
+    position: absolute;
+    top: 10px;
+    left: 9px;
+    background: #ff347b;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.movie-info {
+    padding: 12px;
+}
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    min-height: 34px;
+}
+
+.movie-info p {
+    font-size: 12px;
+    color: #bcb7c7;
+    margin-bottom: 7px;
+}
+
+.rating {
+    color: #ffc64b !important;
+}
+
+.message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 10px;
+    color: #c5bdce;
+}
+
+/* DETAILS MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000e;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    max-height: 94vh;
+    overflow-y: auto;
+    background: #201d29;
+    border: 1px solid #40354b;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    font-size: 28px;
+    padding: 4px 10px;
+}
+
+.details-header {
+    display: flex;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.details-header img {
+    width: 150px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.details-text h2 {
+    margin-bottom: 13px;
+}
+
+.details-text p {
+    color: #d0cbd8;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+#trailerContainer {
+    margin-top: 15px;
+}
+
+#trailerContainer iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8f899b;
+    border-top: 1px solid #302b39;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-posters {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .hero-posters img {
+        width: 75px;
+        height: 115px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .movie-card img {
+        height: 220px;
+    }
+}
+
+@media(max-width: 420px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .details-header {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">Vibe<span>X</span></div>
+
+    <nav>
+        <button class="active" data-page="home" onclick="loadHome()">Home</button>
+        <button data-page="movies" onclick="loadMovies()">Movies</button>
+        <button data-page="series" onclick="loadSeries()">Web Series</button>
+        <button data-page="explore" onclick="loadExplore()">Explore</button><button onclick="location.href='/'">My Space</button><button onclick="location.href='/login.html'">Login</button>
+    </nav>
+
+</header>
+
+
+<!-- WELCOME HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>Welcome to <span>VibeX</span></h1>
+
+        <p>Your world of movies, series and entertainment.</p>
+
+        <p>Discover movies, explore stories and find your next favourite show.</p>
+
+        <button onclick="loadExplore()">▶ Explore Now</button>
+    </div>
+
+    <div class="hero-posters" id="heroPosters">
+        <div class="hero-placeholder">🎬 🍿 🎭</div>
+    </div>
+
+</section>
+
+
+<!-- MAIN SECTION -->
+
+<main>
+
+    <h2 class="section-title" id="sectionTitle">
+        Trending <span>Movies & Series</span>
+    </h2>
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search any movie or series..."
+        >
+
+        <select id="genreFilter">
+            <option value="all">All Genres</option>
+            <option value="28">Action</option>
+            <option value="12">Adventure</option>
+            <option value="16">Animation</option>
+            <option value="35">Comedy</option>
+            <option value="80">Crime</option>
+            <option value="18">Drama</option>
+            <option value="14">Fantasy</option>
+            <option value="27">Horror</option>
+            <option value="9648">Mystery</option>
+            <option value="10749">Romance</option>
+            <option value="878">Sci-Fi</option>
+            <option value="53">Thriller</option>
+        </select>
+
+        <select id="languageFilter">
+            <option value="all">All Languages</option>
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="ko">Korean</option>
+            <option value="ja">Japanese</option>
+        </select>
+
+        <select id="typeFilter">
+            <option value="all">Movies & Series</option>
+            <option value="movie">Movies</option>
+            <option value="tv">Web Series</option>
+        </select>
+
+    </div>
+
+    <div class="movie-grid" id="movieGrid">
+        <div class="message">Loading VibeX...</div>
+    </div>
+
+</main>
+
+
+<!-- MOVIE DETAILS POPUP -->
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div class="details-header">
+
+            <img id="detailImage" src="" alt="Poster">
+
+            <div class="details-text">
+                <h2 id="detailTitle"></h2>
+                <p id="detailDate"></p>
+                <p id="detailRating"></p>
+                <p id="detailText"></p>
+            </div>
+
+        </div>
+
+        <h3>Watch Trailer</h3>
+
+        <div id="trailerContainer">
+            <p>Loading trailer...</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    This product uses the TMDB API but is not endorsed or certified by TMDB.
+</footer>
+
+
+<script>
+
+// ======================================
+// 1. TMDB API CONFIGURATION
+// ======================================
+
+// Paste your NEW TMDB Read Access Token here.
+// Never share your token or publish it on GitHub.
+
+const API_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmOWI5MjViYzVmNzU4ZmZiNmE0MTAxNGZmNTE0NDY3NiIsIm5iZiI6MTc5Njk5MDQ5MS41Niwic3ViIjoiNmIxYmU2MWJiZWVkNzYwOGFjZjhkMmI4Iiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.g1sMClmABup5aYRV8AXsuVyS6Rczcv-dNJkYQyraGHs";
+
+const API_URL = "https://api.themoviedb.org/3";
+const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
+
+let currentPage = "home";
+let currentResults = [];
+let searchTimer;
+
+
+// ======================================
+// 2. API REQUEST
+// ======================================
+
+async function apiRequest(endpoint) {
+
+    if (!API_TOKEN || API_TOKEN.includes("PASTE_YOUR")) {
+        throw new Error("Please add your TMDB Read Access Token.");
+    }
+
+    const response = await fetch(API_URL + endpoint, {
+        headers: {
+            Authorization: `Bearer ${API_TOKEN}`,
+            accept: "application/json"
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("TMDB API error: " + response.status);
+    }
+
+    return await response.json();
+}
+
+
+// ======================================
+// 3. NAVIGATION
+// ======================================
+
+function setActive(page) {
+
+    document.querySelectorAll("nav button").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+
+    });
+}
+
+
+// ======================================
+// 4. HOME
+// ======================================
+
+async function loadHome() {
+
+    currentPage = "home";
+
+    setActive("home");
+
+    document.getElementById("sectionTitle").innerHTML =
+        'Trending <span>Movies & Series</span>';
+
+    clearFilters();
+
+    await loadCategory("/trending/all/day");
+}
+
+
+// ======================================
+// 5. MOVIES
+// ======================================
+
+async function loadMovies() {
+
+    currentPage = "movies";
+
+    setActive("movies");
+
+    document.getElementById("sectionTitle").innerHTML =
+        'Explore <span>Movies</span>';
+
+    clearFilters();
+
+    await loadCategory("/trending/movie/day");
+}
+
+
+// ======================================
+// 6. WEB SERIES
+// ======================================
+
+async function loadSeries() {
+
+    currentPage = "series";
+
+    setActive("series");
+
+    document.getElementById("sectionTitle").innerHTML =
+        'Explore <span>Web Series</span>';
+
+    clearFilters();
+
+    await loadCategory("/trending/tv/day");
+}
+
+
+// ======================================
+// 7. EXPLORE
+// ======================================
+
+function loadExplore() {
+
+    currentPage = "explore";
+
+    setActive("explore");
+
+    document.getElementById("sectionTitle").innerHTML =
+        'Explore <span>Our Collection</span>';
+
+    clearFilters();
+
+    loadCategory("/trending/all/day");
+}
+
+
+// ======================================
+// 8. CLEAR FILTERS
+// ======================================
+
+function clearFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("genreFilter").value = "all";
+
+    document.getElementById("languageFilter").value = "all";
+
+    document.getElementById("typeFilter").value =
+        currentPage === "movies" ? "movie" :
+        currentPage === "series" ? "tv" : "all";
+}
+
+
+// ======================================
+// 9. LOAD CONTENT FROM TMDB
+// ======================================
+
+async function loadCategory(endpoint) {
+
+    const grid = document.getElementById("movieGrid");
+
+    grid.innerHTML =
+        '<div class="message">Loading titles...</div>';
+
+    try {
+
+        const data = await apiRequest(
+            endpoint + "?language=en-US&page=1"
+        );
+
+        currentResults = data.results.map(item => ({
+            ...item,
+            media_type: item.media_type ||
+                (item.title ? "movie" : "tv")
+        }));
+
+        if (currentPage === "home") {
+            renderHeroPosters(currentResults);
+        }
+
+        applyFilters();
+
+    } catch (error) {
+
+        grid.innerHTML =
+            '<div class="message">' + error.message + '</div>';
+
+        console.error(error);
+    }
+}
+
+
+// ======================================
+// 10. HERO POSTERS
+// ======================================
+
+function renderHeroPosters(items) {
+
+    const container = document.getElementById("heroPosters");
+
+    const posters = items
+        .filter(item => item.poster_path)
+        .slice(0, 4);
+
+    container.innerHTML = "";
+
+    if (posters.length === 0) {
+        container.innerHTML = '<div class="hero-placeholder">🎬 🍿 🎭</div>';
+        return;
+    }
+
+    posters.forEach(item => {
+
+        const img = document.createElement("img");
+
+        img.src = IMAGE_URL + item.poster_path;
+
+        img.alt = item.title || item.name || "Movie poster";
+
+        img.onerror = function() {
+            this.style.display = "none";
+        };
+
+        img.style.cursor = "pointer";
+
+        img.addEventListener("click", () => {
+            showDetails(item.id, item.media_type);
+        });
+
+        container.appendChild(img);
+
+    });
+}
+
+
+// ======================================
+// 11. SEARCH
+// ======================================
+
+async function searchContent() {
+
+    const query =
+        document.getElementById("searchInput").value.trim();
+
+    if (!query) {
+        if (currentPage === "movies") {
+            loadMovies();
+        } else if (currentPage === "series") {
+            loadSeries();
+        } else {
+            loadHome();
+        }
+        return;
+    }
+
+    const grid = document.getElementById("movieGrid");
+
+    grid.innerHTML =
+        '<div class="message">Searching...</div>';
+
+    document.getElementById("sectionTitle").innerHTML =
+        'Search <span>Results</span>';
+
+    try {
+
+        let endpoint;
+
+        if (currentPage === "movies") {
+
+            endpoint = "/search/movie?query=" +
+                encodeURIComponent(query);
+
+        } else if (currentPage === "series") {
+
+            endpoint = "/search/tv?query=" +
+                encodeURIComponent(query);
+
+        } else {
+
+            endpoint = "/search/multi?query=" +
+                encodeURIComponent(query);
+
+        }
+
+        endpoint += "&include_adult=false&language=en-US&page=1";
+
+        const data = await apiRequest(endpoint);
+
+        currentResults = data.results
+            .filter(item => item.media_type !== "person")
+            .map(item => ({
+                ...item,
+                media_type: item.media_type ||
+                    (item.title ? "movie" : "tv")
+            }));
+
+        applyFilters();
+
+    } catch (error) {
+
+        grid.innerHTML =
+            '<div class="message">Search failed. Check your API token.</div>';
+
+        console.error(error);
+    }
+}
+
+
+// ======================================
+// 12. FILTERS
+// ======================================
+
+function applyFilters() {
+
+    const genre =
+        document.getElementById("genreFilter").value;
+
+    const language =
+        document.getElementById("languageFilter").value;
+
+    const type =
+        document.getElementById("typeFilter").value;
+
+    let filtered = currentResults.filter(item => {
+
+        const genreMatch =
+            genre === "all" ||
+            (item.genre_ids || []).includes(Number(genre));
+
+        const languageMatch =
+            language === "all" ||
+            item.original_language === language;
+
+        const typeMatch =
+            type === "all" ||
+            item.media_type === type;
+
+        return genreMatch && languageMatch && typeMatch;
+
+    });
+
+    displayContent(filtered);
+}
+
+
+// ======================================
+// 13. DISPLAY CARDS
+// ======================================
+
+function displayContent(items) {
+
+    const grid = document.getElementById("movieGrid");
+
+    grid.innerHTML = "";
+
+    if (!items || items.length === 0) {
+
+        grid.innerHTML =
+            '<div class="message">No titles found. Try another search or filter.</div>';
+
+        return;
+    }
+
+    items.forEach(item => {
+
+        const title = item.title || item.name || "Untitled";
+
+        const year = (
+            item.release_date ||
+            item.first_air_date ||
+            ""
+        ).slice(0, 4);
+
+        const type = item.media_type;
+
+        const card = document.createElement("div");
+
+        card.className = "movie-card";
+
+        const posterWrap = document.createElement("div");
+
+        posterWrap.className = "poster-wrap";
+
+        const image = document.createElement("img");
+
+        image.src = item.poster_path
+            ? IMAGE_URL + item.poster_path
+            : "";
+
+        image.alt = title + " poster";
+
+        const badge = document.createElement("span");
+
+        badge.className = "type-badge";
+
+        badge.textContent =
+            type === "tv" ? "Series" : "Movie";
+
+        posterWrap.appendChild(image);
+        posterWrap.appendChild(badge);
+
+        const info = document.createElement("div");
+
+        info.className = "movie-info";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = title;
+
+        const genreText = document.createElement("p");
+
+        genreText.textContent =
+            "🎬 " + (type === "tv" ? "TV Series" : "Movie");
+
+        const languageText = document.createElement("p");
+
+        languageText.textContent =
+            "🌐 Language: " +
+            (item.original_language || "Unknown").toUpperCase();
+
+        const yearText = document.createElement("p");
+
+        yearText.textContent =
+            "📅 Year: " + (year || "Unknown");
+
+        const rating = document.createElement("p");
+
+        rating.className = "rating";
+
+        rating.textContent =
+            "★ " + (item.vote_average
+                ? item.vote_average.toFixed(1) + "/10"
+                : "Not rated");
+
+        info.appendChild(heading);
+        info.appendChild(genreText);
+        info.appendChild(languageText);
+        info.appendChild(yearText);
+        info.appendChild(rating);
+
+        card.appendChild(posterWrap);
+        card.appendChild(info);
+
+        card.addEventListener("click", () => {
+            showDetails(item.id, type);
+        });
+
+        grid.appendChild(card);
+
+    });
+}
+
+
+// ======================================
+// 14. MOVIE DETAILS AND TRAILER
+// ======================================
+
+async function showDetails(id, type) {
+
+    const modal = document.getElementById("modal");
+
+    modal.style.display = "flex";
+
+    document.getElementById("detailTitle").textContent =
+        "Loading...";
+
+    document.getElementById("detailText").textContent = "";
+
+    document.getElementById("detailDate").textContent = "";
+
+    document.getElementById("detailRating").textContent = "";
+
+    document.getElementById("detailImage").src = "";
+
+    const trailerContainer =
+        document.getElementById("trailerContainer");
+
+    trailerContainer.innerHTML = "<p>Loading trailer...</p>";
+
+    try {
+
+        const details = await apiRequest(
+            "/" + type + "/" + id + "?language=en-US"
+        );
+
+        const title = details.title || details.name || "Untitled";
+
+        document.getElementById("detailTitle").textContent = title;
+
+        document.getElementById("detailText").textContent =
+            details.overview || "No description available.";
+
+        document.getElementById("detailDate").textContent =
+            "Release date: " +
+            (details.release_date || details.first_air_date || "Unknown");
+
+        document.getElementById("detailRating").textContent =
+            "⭐ Rating: " +
+            (details.vote_average
+                ? details.vote_average.toFixed(1) + "/10"
+                : "Not available");
+
+        document.getElementById("detailImage").src =
+            details.poster_path
+                ? IMAGE_URL + details.poster_path
+                : "";
+
+        const videoData = await apiRequest(
+            "/" + type + "/" + id + "/videos?language=en-US"
+        );
+
+        const videos = videoData.results || [];
+
+        const trailer =
+            videos.find(video =>
+                video.site === "YouTube" &&
+                video.type === "Trailer" &&
+                video.official === true
+            ) ||
+            videos.find(video =>
+                video.site === "YouTube" &&
+                video.type === "Trailer"
+            ) ||
+            videos.find(video =>
+                video.site === "YouTube" &&
+                video.type === "Teaser"
+            );
+
+        if (trailer) {
+
+            const iframe = document.createElement("iframe");
+
+            iframe.src =
+                "https://www.youtube.com/embed/" +
+                encodeURIComponent(trailer.key);
+
+            iframe.title = title + " trailer";
+
+            iframe.allow =
+                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+
+            iframe.allowFullscreen = true;
+
+            trailerContainer.innerHTML = "";
+
+            trailerContainer.appendChild(iframe);
+
+        } else {
+
+            trailerContainer.innerHTML =
+                "<p>No YouTube trailer is available for this title.</p>";
+
+        }
+
+    } catch (error) {
+
+        trailerContainer.innerHTML =
+            "<p>Unable to load details or trailer.</p>";
+
+        console.error(error);
+    }
+}
+
+
+// ======================================
+// 15. CLOSE POPUP
+// ======================================
+
+function closeModal() {
+
+    document.getElementById("modal").style.display = "none";
+
+    document.getElementById("trailerContainer").innerHTML = "";
+}
+
+function closeOutside(event) {
+
+    if (event.target.id === "modal") {
+        closeModal();
+    }
+}
+
+
+// ======================================
+// 16. SEARCH EVENTS
+// ======================================
+
+document.getElementById("searchInput")
+    .addEventListener("input", function() {
+
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(() => {
+            searchContent();
+        }, 600);
+
+    });
+
+document.getElementById("searchInput")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            clearTimeout(searchTimer);
+            searchContent();
+        }
+
+    });
+
+document.getElementById("genreFilter")
+    .addEventListener("change", applyFilters);
+
+document.getElementById("languageFilter")
+    .addEventListener("change", applyFilters);
+
+document.getElementById("typeFilter")
+    .addEventListener("change", applyFilters);
+
+
+// ======================================
+// 17. START VIBEX
+// ======================================
+
+loadHome();
+
+</script>
+
+</body>
+</html>
