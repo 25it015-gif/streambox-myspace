@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/watchlist")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "https://streambox-myspace.vercel.app"})
 public class WatchlistController {
 
     private final JdbcTemplate db;

@@ -203,7 +203,7 @@ export default function App() {
       await fetch(`${API}/history?${q}`, { method: "DELETE" });
     }
     setConfirmClear("");
-    showToast("Watch history clear aagiduchu ✅");
+    showToast("Watch history cleared ✅");
     load();
   }
 
@@ -213,7 +213,7 @@ export default function App() {
       await fetch(`${API}/watchlist?${q}`, { method: "DELETE" });
     }
     setConfirmClear("");
-    showToast("Watchlist clear aagiduchu ✅");
+    showToast("Watchlist cleared ✅");
     load();
   }
 
@@ -258,9 +258,9 @@ export default function App() {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(shareLink);
-      showToast("Link copy aagiduchu ✅");
+      showToast("Link copied ✅");
     } catch {
-      showToast("Copy aagala, link-ah select panni copy pannunga");
+      showToast("Could not copy. Please select the link and copy it");
     }
   }
 
@@ -513,7 +513,7 @@ export default function App() {
         )}
 
         <Title a="Continue" b="Watching" />
-        {unfinished.length === 0 && <p className="empty">Onnum illa</p>}
+        {unfinished.length === 0 && <p className="empty">Nothing here yet</p>}
         <div className="rail">
           {unfinished.map((m) =>
             card({
@@ -527,7 +527,7 @@ export default function App() {
         </div>
 
         <Title a="Watch" b="History" />
-        {history.length === 0 && <p className="empty">Innum edhuvum paarkala</p>}
+        {history.length === 0 && <p className="empty">Nothing watched yet</p>}
         <div className="rail">
           {history.map((m) => {
             const full = m.progress_minutes >= m.total_duration_minutes;
@@ -550,7 +550,7 @@ export default function App() {
         </div>
 
         <Title a="❤️ Liked" b="Movies" />
-        {likedSet.length === 0 && <p className="empty">Innum yaarum like pannala. 🤍 click pannunga</p>}
+        {likedSet.length === 0 && <p className="empty">No likes yet. 🤍 click to like</p>}
         <div className="rail">
           {likedSet.map((t) => card({ id: "l" + t, title: t, meta: "You liked this" }))}
         </div>
@@ -560,7 +560,7 @@ export default function App() {
           <input value={newMovie} onChange={(e) => setNewMovie(e.target.value)} placeholder="Movie name" />
           <button onClick={addWatch}>Add</button>
         </div>
-        {watchlist.length === 0 && <p className="empty">Watchlist kaaliya irukku</p>}
+        {watchlist.length === 0 && <p className="empty">Your watchlist is empty</p>}
         <div className="rail" style={{ marginTop: 16 }}>
           {watchlist.map((m) =>
             card({
@@ -605,7 +605,7 @@ export default function App() {
             </div>
 
             <div className="srow">
-              <div><b>Email, Password</b><small>Login module ready aanadhum inga varum</small></div>
+              <div><b>Email, Password</b><small>Available once the login module is ready</small></div>
               <span style={{ opacity: .5, fontSize: 12 }}>Coming soon</span>
             </div>
 
@@ -624,7 +624,7 @@ export default function App() {
               <h3>💬 {commentFor}</h3>
               <button className="close" onClick={() => setCommentFor(null)}>✕</button>
             </div>
-            {comments.length === 0 && <p className="empty">Innum comment illa. Mudhal comment neenga podunga!</p>}
+            {comments.length === 0 && <p className="empty">No comments yet. Be the first to comment!</p>}
             {comments.map((c) => (
               <div className="crow" key={c.comment_id}>
                 <div className="cav">{(c.display_name || "?").charAt(0).toUpperCase()}</div>
@@ -678,7 +678,7 @@ export default function App() {
               <button className="close" onClick={() => setTrailer(null)}>✕</button>
             </div>
             {trailer.key === null && <p>Loading...</p>}
-            {trailer.key === "" && <p className="empty">Indha padathukku trailer kidaikkala</p>}
+            {trailer.key === "" && <p className="empty">Trailer not available for this movie</p>}
             {trailer.key && (
               <iframe
                 width="100%"
