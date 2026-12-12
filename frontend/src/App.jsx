@@ -463,7 +463,7 @@ export default function App() {
       <style>{styles}</style>
 
       <nav className="nav">
-        <div className="brand">🎬 StreamBox</div>
+        <div className="brand">🎬 VibeX</div>
         <div className="navr">
           <div className="links">
             <span>Home</span><span>Movies</span><span>Web Series</span><span>Explore</span>
