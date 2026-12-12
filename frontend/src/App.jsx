@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8080";
+const API = "https://streambox-myspace-99a3d.containers.snapdeploy.app";
 const USER_ID = 101; // apram login module-la irundhu varum
 
 // TMDB free key inga quotes kulla paste pannunga (GitHub-ku anuppum munnaadi eduthudunga)
