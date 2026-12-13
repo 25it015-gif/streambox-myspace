@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API = "https://streambox-myspace-99a3d.containers.snapdeploy.app";
-const USER_ID = 101; // apram login module-la irundhu varum
+const API = window.location.hostname === "localhost" ? "http://localhost:8080" : "https://streambox-myspace-99a3d.containers.snapdeploy.app";
+const _me = (() => { try { return JSON.parse(localStorage.getItem("vibex_user")); } catch { return null; } })(); if (!_me) window.location.replace("/login.html"); const USER_ID = _me ? _me.userId : 0; // apram login module-la irundhu varum
 
 // TMDB free key inga quotes kulla paste pannunga (GitHub-ku anuppum munnaadi eduthudunga)
 const TMDB_KEY = import.meta.env.VITE_TMDB_KEY || "";
@@ -275,7 +275,7 @@ export default function App() {
   // Swetha-oda login module ready aanadhum inga avanga logout function-ah call pannanum
   function logout() {
     setShowSettings(false);
-    setLoggedOut(true);
+    localStorage.removeItem("vibex_user"); window.location.href = "/login.html";
   }
 
   const unfinished = history.filter(
@@ -466,8 +466,8 @@ export default function App() {
         <div className="brand">🎬 VibeX</div>
         <div className="navr">
           <div className="links">
-            <span>Home</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html")}>Movies</span><span>Web Series</span><span>Explore</span>
-            <span className="on">My Space</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/login.html")}>Login</span>
+            <span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html")}>Home</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html#movies")}>Movies</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html#series")}>Web Series</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/movies.html#explore")}>Explore</span><span style={{ cursor: "pointer" }} onClick={() => (window.location.href = "/plans.html")}>Plans</span>
+            <span className="on">My Space</span>
           </div>
           <div className="navbtns">
             <button className="nbtn" onClick={() => setShowSettings(true)}>⚙️ Settings</button>

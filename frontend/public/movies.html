@@ -411,7 +411,7 @@ footer {
         <button class="active" data-page="home" onclick="loadHome()">Home</button>
         <button data-page="movies" onclick="loadMovies()">Movies</button>
         <button data-page="series" onclick="loadSeries()">Web Series</button>
-        <button data-page="explore" onclick="loadExplore()">Explore</button><button onclick="location.href='/'">My Space</button><button onclick="location.href='/login.html'">Login</button>
+        <button data-page="explore" onclick="loadExplore()">Explore</button><button onclick="location.href='/'">My Space</button><button onclick="location.href='/plans.html'">Plans</button><button id="authBtn" onclick="localStorage.removeItem('vibex_user');location.href='/login.html'">Logout</button>
     </nav>
 
 </header>
@@ -446,7 +446,7 @@ footer {
         Trending <span>Movies & Series</span>
     </h2>
 
-    <div class="filters">
+    <div id="exploreChips" style="display:none;flex-wrap:wrap;gap:10px;margin:0 0 18px;"><button onclick="pickGenre('all')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">All</button><button onclick="pickGenre('28')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Action</button><button onclick="pickGenre('35')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Comedy</button><button onclick="pickGenre('18')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Drama</button><button onclick="pickGenre('27')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Horror</button><button onclick="pickGenre('10749')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Romance</button><button onclick="pickGenre('878')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Sci-Fi</button><button onclick="pickGenre('53')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Thriller</button><button onclick="pickGenre('16')" style="background:#1c1c2b;color:#fff;border:1px solid #2c2c40;border-radius:999px;padding:8px 16px;cursor:pointer;">Animation</button></div><script>function pickGenre(id){document.getElementById("genreFilter").value=id;applyFilters();}</script><div class="filters">
 
         <input
             type="text"
@@ -581,7 +581,7 @@ async function apiRequest(endpoint) {
 // 3. NAVIGATION
 // ======================================
 
-function setActive(page) {
+function setActive(page) { var _h = document.querySelector(".hero"); if (_h) _h.style.display = (page === "home") ? "" : "none"; var _c = document.getElementById("exploreChips"); if (_c) _c.style.display = (page === "explore") ? "flex" : "none";
 
     document.querySelectorAll("nav button").forEach(button => {
 
@@ -662,7 +662,7 @@ function loadExplore() {
     setActive("explore");
 
     document.getElementById("sectionTitle").innerHTML =
-        'Explore <span>Our Collection</span>';
+        'Explore <span>Top Rated</span>';
 
     clearFilters();
 
@@ -702,7 +702,7 @@ async function loadCategory(endpoint) {
     try {
 
         const data = await apiRequest(
-            endpoint + "?language=en-US&page=1"
+            (currentPage === "explore" ? "/movie/top_rated" : endpoint) + "?language=en-US&page=1"
         );
 
         currentResults = data.results.map(item => ({
@@ -1020,7 +1020,7 @@ async function showDetails(id, type) {
             "/" + type + "/" + id + "?language=en-US"
         );
 
-        const title = details.title || details.name || "Untitled";
+        const title = details.title || details.name || "Untitled"; try { const _u = JSON.parse(localStorage.getItem("vibex_user")); if (_u) { const _rt = details.runtime || (details.episode_run_time && details.episode_run_time[0]) || 100; const _api = (location.hostname === "localhost") ? "http://localhost:8080" : "https://streambox-myspace-99a3d.containers.snapdeploy.app"; fetch(_api + "/history?userId=" + _u.userId + "&movieTitle=" + encodeURIComponent(title) + "&progress=" + Math.min(10, _rt - 1) + "&total=" + _rt, { method: "POST" }); vxMark(_u.userId, title, _rt, _api); } } catch (e) {}
 
         document.getElementById("detailTitle").textContent = title;
 
@@ -1157,9 +1157,12 @@ document.getElementById("typeFilter")
 // 17. START VIBEX
 // ======================================
 
-loadHome();
-
+const _p = location.hash.replace("#", "");
+if (_p === "movies") loadMovies();
+else if (_p === "series") loadSeries();
+else if (_p === "explore") loadExplore();
+else loadHome();
 </script>
 
-</body>
+<script src="/vibex-ui.js"></script><script>window.vxMark=function(uid,title,total,api){var o=document.getElementById("vxBar");if(o)o.remove();var bar=document.createElement("div");bar.id="vxBar";bar.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100000;display:flex;gap:8px;white-space:nowrap;";var b=document.createElement("button");b.textContent="\u2714 Mark as watched";b.style.cssText="background:#ff2d78;color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;";var x=document.createElement("button");x.textContent="\u2715";x.style.cssText="background:#1c1c2b;color:#fff;border:0;border-radius:999px;padding:12px 16px;cursor:pointer;";b.onclick=function(){fetch(api+"/history?userId="+uid+"&movieTitle="+encodeURIComponent(title)+"&progress="+total+"&total="+total,{method:"POST"}).then(function(r){if(!r.ok)throw 0;b.textContent="Saved to History";setTimeout(function(){bar.remove();},1500);}).catch(function(){b.textContent="Failed, try again";});};x.onclick=function(){bar.remove();};bar.appendChild(b);bar.appendChild(x);document.body.appendChild(bar);};</script><script>/*vx-lock*/(function(){var real=window.showDetails;var api=location.hostname==="localhost"?"http://localhost:8080":"https://streambox-myspace-99a3d.containers.snapdeploy.app";function box(msg){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:100001;padding:20px";o.innerHTML=`<div style="background:#12121f;color:#fff;border:1px solid #ff2d75;border-radius:12px;padding:28px;max-width:340px;text-align:center"><h3>\uD83D\uDD12 ${msg}</h3><br><button class="go">Choose a plan</button> <button class="no">Close</button></div>`;o.querySelector(".go").onclick=function(){location.href="/plans.html";};o.querySelector(".no").onclick=function(){o.remove();};document.body.appendChild(o);}window.showDetails=async function(id,type){var u=JSON.parse(localStorage.getItem("vibex_user")||"null");if(!u){location.href="/login.html";return;}try{var r=await fetch(api+"/api/subscription/status?userId="+u.userId);if(!r.ok)throw 0;var s=await r.json();if(!s.plan||!s.active){box("Subscribe to watch");return;}}catch(e){box("Could not check your plan. Try again.");return;}return real(id,type);};})();</script></body>
 </html>

@@ -298,8 +298,33 @@ function showLogin() {
     document.getElementById("loginBox").classList.remove("hidden");
 }
 
-// Registration UI Demo
-document.getElementById("registerForm").addEventListener("submit", function(e) {
+const API = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+    ? "http://localhost:8080"
+    : "https://streambox-myspace-99a3d.containers.snapdeploy.app";
+
+async function callAuth(path, payload, msgId) {
+    const msg = document.getElementById(msgId);
+    msg.textContent = "Please wait... (server may take up to a minute to wake up)";
+    try {
+        const res = await fetch(API + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            msg.textContent = data.error || "Something went wrong";
+            return null;
+        }
+        return data;
+    } catch (err) {
+        msg.textContent = "Server not reachable. Please try again in a minute.";
+        return null;
+    }
+}
+
+// Register
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
     let name = document.getElementById("name").value.trim();
@@ -313,17 +338,27 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
         return;
     }
 
-    document.getElementById("registerMessage").textContent =
-    "Registration form validated! Connect a backend to create your account.";
-
+    const data = await callAuth("/auth/register",
+        { name: name, email: email, password: password }, "registerMessage");
+    if (data) {
+        localStorage.setItem("vibex_user", JSON.stringify(data));
+        window.location.href = "/movies.html";
+    }
 });
 
-// Login UI Demo
-document.getElementById("loginForm").addEventListener("submit", function(e) {
+// Login
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    document.getElementById("loginMessage").textContent =
-    "Login form validated! Connect a backend to authenticate your account.";
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    const data = await callAuth("/auth/login",
+        { email: email, password: password }, "loginMessage");
+    if (data) {
+        localStorage.setItem("vibex_user", JSON.stringify(data));
+        window.location.href = "/movies.html";
+    }
 });
 
 // Forgot Password
@@ -333,5 +368,5 @@ function forgotPassword() {
 
 </script>
 
-</body>
+<script src="/vibex-ui.js"></script><script>/*vx-eye*/(function(){["loginPassword","registerPassword","confirmPassword"].forEach(function(id){var i=document.getElementById(id);if(!i)return;var w=document.createElement("div");w.style.position="relative";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingRight="46px";var b=document.createElement("button");b.type="button";b.title="Show / hide password";b.textContent="\uD83D\uDC41";b.style.cssText="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:18px;color:#bbb;padding:4px;";b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"\uD83D\uDE48":"\uD83D\uDC41";};w.appendChild(b);});})();</script></body>
 </html>
